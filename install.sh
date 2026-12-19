@@ -3,14 +3,14 @@ set -eou pipefail
 
 source ./scripts/log.sh
 
-echo "Welcome to Fedora Minimlal installer!
-  Choose option: 
-    [1] - Run full instalation.
-    [2] - Install only DNF packages.
-    [3] - Copy dotfiles from github repository.
-    [4] - Install only Hyprland.
-"
-read -p "Option [1-3]: " option
+OPTIONS=(
+  "Run full installation:full_install"
+  "Install only Hyprland:install_hyprland"
+  "Copy dotfiles:copy_dotfiles"
+  "Install only DNF packages:install_DNF_packages"
+)
+
+echo "Welcome to Fedora Minimal installer!"
 
 install_DNF_packages () {
   local packages=(git stow neovim fastfetch foot)
@@ -73,19 +73,29 @@ copy_dotfiles () {
   esac
 }
 
-case "$option" in
-  1) 
-    log INFO "Running full instalation..."
-    install_DNF_packages
-    copy_dotfiles ;;
-  2) 
-    install_DNF_packages ;;
-  3) 
-    copy_dotfiles ;;
-  4)
-    install_hyprland ;;
-  8)
-    log INFO "test" ;;
-  *) log ERROR "Incorrect option! Exiting."
-    exit 0 ;;
-esac
+full_install () {
+  log INFO "Running full instalation..."
+  install_DNF_packages
+  copy_dotfiles
+}
+
+for i in "${!OPTIONS[@]}"; do
+    echo "[$((i+1))] ${OPTIONS[$i]%%:*}"
+done
+
+read -rp "Option: " choice
+
+if [[ "$choice" =~ ^[0-9]+$ ]] && 
+   (( choice >= 1 && choice <= ${#OPTIONS[@]} )); then
+
+    selected="${OPTIONS[$((choice-1))]}"
+    action="${selected#*:}"
+
+    log INFO "Running ${selected%%:*}..."
+    "$action"
+
+else
+    log ERROR "Invalid option!"
+    exit 1
+fi
+
