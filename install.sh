@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -eou pipefail
 
+sudo -v
+
 source ./scripts/log.sh
 
 OPTIONS=(
@@ -13,7 +15,7 @@ OPTIONS=(
 echo "Welcome to Fedora Minimal installer!"
 
 install_DNF_packages () {
-  local packages=(git stow neovim fastfetch foot)
+  local packages=(git stow neovim fastfetch kitty)
 
   log INFO "Updating DNF packages..."
   sudo dnf update -y
@@ -98,4 +100,3 @@ else
     log ERROR "Invalid option!"
     exit 1
 fi
-
