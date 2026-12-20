@@ -90,14 +90,27 @@ install_appimages () {
     return 0
   fi
 
-  log INFO "Installing AM-INSTALLER..."
+  log INFO "Installing AM..."
 
-  wget -O AM-INSTALLER \
-  https://raw.githubusercontent.com/ivan-hc/AM/main/AM-INSTALLER
+  installer="$(mktemp)"
+  if ! wget  -O "$installer" \
+    https://raw.githubusercontent.com/ivan-hc/AM/main/AM-INSTALLER; then
+    rm -f "$instaler"
+    log ERROR "Failed to download AM installer."
+    return 1
+  fi
 
-  chmod +x AM-INSTALLER
-  ./AM-INSTALLER -i am
-  rm ./AM-INSTALLER
+  chmod +x "$installer"
+
+  if ! "$installer" -i am; then
+    rm -f "$installer"
+    log ERROR "Failed to install AM."
+    return 1
+
+  fi
+
+  "$installer" -i am
+  rm "$installer"
 
   log INFO "Installing AppImages..."
   am -i --user "${packages[@]}"
