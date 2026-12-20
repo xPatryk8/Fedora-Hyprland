@@ -19,10 +19,8 @@ yazi
 krita
 xournalpp
 mpv
-# Youtube Music Desktop (installed from RPM, see ./scripts/packages.sh)
 
 # Desktop Utilities
-opentabletdriver
 kde-connect
 flameshot
 syncthing
@@ -31,4 +29,6 @@ flatpak
 # Gaming
 steam
 
-discord
+# Packages installed from RPMs:
+# Youtube Music Desktop
+# opentabletdriver
