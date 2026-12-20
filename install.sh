@@ -60,10 +60,10 @@ install_DNF_packages () {
 install_hyprland () {
   sudo -v
   log INFO "Enabling lionheartp/Hyprland..."
-  sudo dnf copr enable lionheartp/Hyprland
+  sudo dnf copr enable -y lionheartp/Hyprland
 
   log INFO "Installing Hyprland"
-  sudo dnf in Hyprland
+  sudo dnf install -y Hyprland
 }
 
 install_flatpak_packages () {
