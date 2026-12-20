@@ -35,12 +35,31 @@ install_YTM_Desktop () {
   rm -f "$file"
 }
 
+install_OTD () {
+  local link-"https://github.com/OpenTabletDriver/OpenTabletDriver/releases/latest/download/opentabletdriver-0.6.8.1-1.x86_64.rpm"
+  local file="$(mktemp)"
+
+  log INFO "Dowloading OpenTabletDriver RPM..."
+  if ! wget -qO "$file" "$link"; then
+    rm -f "$file"
+    log ERROR "Failed to download OpenTabletDriver RPM."
+    return 1
+  fi
+
+  log INFO "Installing YTM Desktop RPM..."
+  sudo dnf install -y "$file"
+
+  rm -f "$file"
+}
 
 install_DNF_packages () {
   sudo -v
 
   local packages=()
   read_packages "$DNF_DIR" packages
+
+  log INFO "Enabling lihaohong/yazi..."
+  dnf copr enable lihaohong/yazi
 
   log INFO "Updating DNF packages..."
   sudo dnf update -y
