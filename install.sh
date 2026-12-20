@@ -11,6 +11,31 @@ DOTFILES_REPO="https://github.com/xPatryk8/dotfiles"
 DOTFILES_DIR="$HOME/.dotfiles"
 BACKUP_DIR="${DOTFILES_DIR}_backup"
 
+check_dependencies() {
+  local dependencies=(
+    git
+    wget
+    flatpak
+    stow
+    dnf
+  )
+
+  local missing=()
+
+  for cmd in "${dependencies[@]}"; do
+    if ! command -v "$cmd" &>/dev/null; then
+      missing+=("$cmd")
+    fi
+  done
+
+  if (( ${#missing[@]} > 0 )); then
+    log ERROR "Missing dependencies: ${missing[*]}"
+    return 1
+  fi
+}
+
+check_dependencies
+
 OPTIONS=(
   "Run full installation:full_install"
   "Install only Hyprland:install_hyprland"
