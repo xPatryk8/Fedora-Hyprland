@@ -123,6 +123,7 @@ copy_dotfiles () {
 
 full_install () {
   install_DNF_packages
+  install_hyprland
   install_flatpak_packages
   install_appimages
   copy_dotfiles
