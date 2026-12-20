@@ -7,6 +7,7 @@ OPTIONS=(
   "Run full installation:full_install"
   "Install only Hyprland:install_hyprland"
   "Install only DNF packages:install_DNF_packages"
+  "Install only Flatpak packages:install_flatpak_packages"
   "Copy dotfiles:copy_dotfiles"
 )
 
@@ -36,6 +37,18 @@ install_hyprland () {
 
   log INFO "Installing Hyprland"
   sudo dnf in Hyprland
+}
+
+install_flatpak_packages () {
+  local packages=()
+
+  while read -r package; do
+    [[ -z "$package" || "$package" =~ ^# ]] && continue
+    packages+=("$package")
+  done < flatpak_packages.txt
+
+  log INFO "Installing flatpak packages..."
+  flatpak install -y flathub "${packages[@]}"
 }
 
 copy_dotfiles () {
@@ -84,6 +97,7 @@ copy_dotfiles () {
 
 full_install () {
   install_DNF_packages
+  install_flatpak_packages
   copy_dotfiles
 }
 

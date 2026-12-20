@@ -27,3 +27,5 @@ flatpak
 
 # Gaming
 steam
+
+discord
