@@ -6,18 +6,24 @@ source ./scripts/log.sh
 OPTIONS=(
   "Run full installation:full_install"
   "Install only Hyprland:install_hyprland"
-  "Copy dotfiles:copy_dotfiles"
   "Install only DNF packages:install_DNF_packages"
+  "Copy dotfiles:copy_dotfiles"
 )
 
 echo "Welcome to Fedora Minimal installer!"
 
 install_DNF_packages () {
   sudo -v
-  local packages=(git stow neovim fastfetch kitty)
+
+  local packages=()
 
   log INFO "Updating DNF packages..."
   sudo dnf update -y
+
+  while read -r package; do
+    [[ -z "$package" || "$package" =~ ^# ]] && continue
+    packages+=("$package")
+  done < dnf_packages.txt
 
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"

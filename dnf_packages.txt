@@ -1,0 +1,5 @@
+git 
+stow 
+neovim 
+fastfetch 
+kitty
