@@ -3,6 +3,14 @@ set -eou pipefail
 
 source ./scripts/log.sh
 
+DNF_DIR="./packages/dnf_packages.txt"
+FLATPAK_DIR="./packages/flatpak_packages.txt"
+APPIMAGES_DIR="./packages/appimages.txt"
+
+DOTFILES_REPO="https://github.com/xPatryk8/dotfiles"
+DOTFILES_DIR="$HOME/.dotfiles"
+BACKUP_DIR="${DOTFILES_DIR}_backup"
+
 OPTIONS=(
   "Run full installation:full_install"
   "Install only Hyprland:install_hyprland"
@@ -25,7 +33,7 @@ install_DNF_packages () {
   while read -r package; do
     [[ -z "$package" || "$package" =~ ^# ]] && continue
     packages+=("$package")
-  done < dnf_packages.txt
+  done < $DNF_DIR
 
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"
@@ -46,7 +54,7 @@ install_flatpak_packages () {
   while read -r package; do
     [[ -z "$package" || "$package" =~ ^# ]] && continue
     packages+=("$package")
-  done < flatpak_packages.txt
+  done < $FLATPAK_DIR
 
   log INFO "Installing flatpak packages..."
   flatpak install -y flathub "${packages[@]}"
@@ -67,17 +75,13 @@ install_appimages () {
   while read -r package; do
     [[ -z "$package" || "$package" =~ ^# ]] && continue
     packages+=("$package")
-  done < appimages.txt
+  done < $APPIMAGES_DIR
 
   log INFO "Installing AppImages..."
   am -i --user "${packages[@]}"
 }
 
 copy_dotfiles () {
-  local DOTFILES_REPO="https://github.com/xPatryk8/dotfiles"
-  local DOTFILES_DIR="$HOME/.dotfiles"
-  local BACKUP_DIR="${DOTFILES_DIR}_backup"
-
   local backup
   
   if [[ -e "$DOTFILES_DIR" ]]; then
