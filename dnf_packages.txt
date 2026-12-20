@@ -1,5 +1,29 @@
-git 
-stow 
-neovim 
-fastfetch 
+# Development
+git
+lazygit
+neovim
 kitty
+stow
+fzf
+ripgrep
+
+# System & File Management
+fastfetch
+btop
+dolphin
+yazi
+
+# Multimedia & Graphics
+krita
+xournalpp
+mpv
+
+# Desktop Utilities
+opentabletdriver
+kde-connect
+flameshot
+syncthing
+flatpak
+
+# Gaming
+steam
