@@ -158,6 +158,12 @@ copy_dotfiles () {
         log INFO "Creating backup at $BACKUP_DIR..."
         mv -- "$DOTFILES_DIR" "$BACKUP_DIR" || return 1 ;;
       n|N)
+        local answer
+        read -r -p "Remove $DOTFILES_DIR ? " answer
+        if [[ ! "$answer" =~ ^[Yy]$ ]]; then
+          log INFO "Copying dotfiles canceled"
+          return 0
+        fi
         log INFO "Removing $DOTFILES_DIR"
         rm -rf "$DOTFILES_DIR" ;;
       *)
