@@ -67,12 +67,13 @@ copy_dotfiles () {
   log INFO "Previewing Stow changes..."
   stow --dir="$DOTFILES_DIR" --target="$HOME" --simulate --verbose .config
 
-  read -r -p "Apply these links? [y/n]: " backup
-  case "$BACKUP" in
-    y|Y) stow --dir="$DOTFILES_DIR" --target="$HOME" .config ;;
-    n|N) echo "Clone kept; Stow changes not applied." ;;
-    *) echo "Answer y or n."; return 0 ;;
-  esac
+  read -r -p "Apply changes? [y/n]: " answer
+
+  if [[ "$answer" =~ ^[Yy]$ ]]; then
+      stow --dir="$DOTFILES_DIR" --target="$HOME" .config
+  else
+      log INFO "Stow changes not applied."
+  fi
 }
 
 full_install () {
