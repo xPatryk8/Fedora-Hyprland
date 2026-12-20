@@ -79,6 +79,8 @@ install_flatpak_packages () {
   local packages=()
   read_packages "$FLATPAK_DIR" packages
 
+  sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
   if (( ${#packages[@]} == 0 )); then
     log WARN "No Flatpak packages to install."
     return 0
