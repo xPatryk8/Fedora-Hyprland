@@ -18,42 +18,35 @@ read_packages () {
   done < "$file"
 }
 
-install_YTM_Desktop () {
-  local link="https://github.com/ytmdesktop/ytmdesktop/releases/latest/download/youtube-music-desktop-app-2.1.0-1.x86_64.rpm"
+install_RPM () {
+  local link="$1"
+  local name="$2"
   local file="$(mktemp)"
-  
-  log INFO "Dowloading YTM Desktop RPM..."
+
+  log INFO "Downloading $name RPM..."
   if ! wget -qO "$file" "$link"; then
     rm -f "$file"
-    log ERROR "Failed to download YTM Desktop RPM."
+    log ERROR "Failed to download $name RPM."
     return 1
   fi
 
-  log INFO "Installing YTM Desktop RPM..."
-  sudo dnf install -y "$file"
+  log INFO "Installing $name RPM..."
 
-  rm -f "$file"
-}
-
-install_OTD () {
-  local link-"https://github.com/OpenTabletDriver/OpenTabletDriver/releases/latest/download/opentabletdriver-0.6.8.1-1.x86_64.rpm"
-  local file="$(mktemp)"
-
-  log INFO "Dowloading OpenTabletDriver RPM..."
-  if ! wget -qO "$file" "$link"; then
-    rm -f "$file"
-    log ERROR "Failed to download OpenTabletDriver RPM."
-    return 1
+  if ! sudo dnf install -y "$file"; then
+      log ERROR "Failed to install $name RPM."
+      rm -f "$file"
+      return 1
   fi
-
-  log INFO "Installing YTM Desktop RPM..."
-  sudo dnf install -y "$file"
-
   rm -f "$file"
 }
 
 install_DNF_packages () {
   sudo -v
+
+  declare -A RPMs=(
+      [YTM_Desktop]="https://github.com/ytmdesktop/ytmdesktop/releases/latest/download/youtube-music-desktop-app-2.1.0-1.x86_64.rpm"
+      [OpenTabletDriver]="https://github.com/OpenTabletDriver/OpenTabletDriver/releases/latest/download/opentabletdriver-0.6.8.1-1.x86_64.rpm"
+  )
 
   local packages=()
   read_packages "$DNF_DIR" packages
@@ -72,7 +65,9 @@ install_DNF_packages () {
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"
 
-  install_YTM_Desktop
+  for key in "${!RPMs[@]}"; do
+    install_RPM "$RPMs[$key]}" "$key"
+  done
 }
 
 install_flatpak_packages () {
