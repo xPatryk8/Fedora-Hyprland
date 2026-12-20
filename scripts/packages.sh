@@ -68,9 +68,10 @@ install_DNF_packages () {
 
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"
+  sudo dnf install yazi
 
   for key in "${!RPMs[@]}"; do
-    install_RPM "$RPMs[$key]}" "$key"
+    install_RPM "${RPMs[$key]}" "$key"
   done
 }
 
