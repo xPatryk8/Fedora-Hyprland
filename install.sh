@@ -4,6 +4,7 @@ set -eou pipefail
 source ./scripts/log.sh
 source ./scripts/packages.sh
 source ./scripts/dotfiles.sh
+source ./scripts/fonts.sh
 
 DNF_DIR="./packages/dnf_packages.txt"
 FLATPAK_DIR="./packages/flatpak_packages.txt"
@@ -127,6 +128,7 @@ full_install () {
   fi
 
   install_DNF_packages
+  install_fonts
   install_hyprland
   install_flatpak_packages
   install_appimages
