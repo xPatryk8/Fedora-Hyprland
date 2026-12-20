@@ -56,7 +56,7 @@ install_DNF_packages () {
     https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
   log INFO "Enabling lihaohong/yazi..."
-  dnf copr enable lihaohong/yazi
+  sudo dnf copr enable lihaohong/yazi
 
   log INFO "Updating DNF packages..."
   sudo dnf update -y
@@ -68,7 +68,7 @@ install_DNF_packages () {
 
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"
-  sudo dnf install yazi
+  sudo dnf install -y yazi
 
   for key in "${!RPMs[@]}"; do
     install_RPM "${RPMs[$key]}" "$key"
