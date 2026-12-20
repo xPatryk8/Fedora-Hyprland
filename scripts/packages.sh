@@ -18,6 +18,24 @@ read_packages () {
   done < "$file"
 }
 
+install_YTM_Desktop () {
+  local link="https://github.com/ytmdesktop/ytmdesktop/releases/latest/download/youtube-music-desktop-app-2.1.0-1.x86_64.rpm"
+  local file="$(mktemp)"
+  
+  log INFO "Dowloading YTM Desktop RPM..."
+  if ! wget -qO "$file" "$link"; then
+    rm -f "$file"
+    log ERROR "Failed to download YTM Desktop RPM."
+    return 1
+  fi
+
+  log INFO "Installing YTM Desktop RPM..."
+  sudo dnf install -y "$file"
+
+  rm -f "$file"
+}
+
+
 install_DNF_packages () {
   sudo -v
 
@@ -34,6 +52,8 @@ install_DNF_packages () {
 
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"
+
+  install_YTM_Desktop
 }
 
 install_flatpak_packages () {

@@ -17,6 +17,7 @@ yazi
 krita
 xournalpp
 mpv
+# Youtube Music Desktop (installed from RPM, see ./scripts/packages.sh)
 
 # Desktop Utilities
 opentabletdriver
