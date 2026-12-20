@@ -21,7 +21,7 @@ read_packages () {
 install_RPM () {
   local link="$1"
   local name="$2"
-  local file="$(mktemp)"
+  local file="$(mktemp --suffix=.rpm)"
 
   log INFO "Downloading $name RPM..."
   if ! wget -qO "$file" "$link"; then
