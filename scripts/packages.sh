@@ -51,6 +51,10 @@ install_DNF_packages () {
   local packages=()
   read_packages "$DNF_DIR" packages
 
+  log INFO "Enabling RPM Fusion Nonfree repository..."
+  sudo dnf install -y \
+    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+
   log INFO "Enabling lihaohong/yazi..."
   dnf copr enable lihaohong/yazi
 

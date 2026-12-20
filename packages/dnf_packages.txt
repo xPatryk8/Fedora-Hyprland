@@ -13,7 +13,6 @@ ripgrep
 fastfetch
 btop
 dolphin
-yazi
 
 # Multimedia & Graphics
 krita
@@ -29,6 +28,10 @@ flatpak
 # Gaming
 steam
 
+# TODO: Maybe parse it so user can put own packages.
 # Packages installed from RPMs:
-# Youtube Music Desktop
-# opentabletdriver
+  # Youtube Music Desktop
+  # opentabletdriver
+
+# Packages that needs to install RPMs:
+  #yazi
