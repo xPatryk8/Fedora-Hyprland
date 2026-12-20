@@ -22,18 +22,36 @@ OPTIONS=(
 
 echo "Welcome to Fedora Minimal installer!"
 
+read_packages () {
+  local file="$1"
+  local -n result="$2"
+
+  if [[ -f "$file" ]]; then
+    log ERROR "Package list not found: $file"
+    return 1
+  fi
+
+  result=()
+
+  while IFS= read -r package || [[ -n "$package" ]]; do
+    [[ "$package" =~ ^[[:space:]]*(#|$) ]] && continue
+    result+=("$package")
+  done < "$file"
+}
+
 install_DNF_packages () {
   sudo -v
 
   local packages=()
+  read_packages "$DNF_DIR" packages
 
   log INFO "Updating DNF packages..."
   sudo dnf update -y
 
-  while read -r package; do
-    [[ -z "$package" || "$package" =~ ^# ]] && continue
-    packages+=("$package")
-  done < $DNF_DIR
+  if (( ${#packages[@]} == 0 )); then
+    log WARN "No DNF packages to install."
+    return 0
+  fi
 
   log INFO "Installing DNF packages..."
   sudo dnf install -y "${packages[@]}"
@@ -50,17 +68,28 @@ install_hyprland () {
 
 install_flatpak_packages () {
   local packages=()
+  read_packages "$FLATPAK_DIR" packages
 
-  while read -r package; do
-    [[ -z "$package" || "$package" =~ ^# ]] && continue
-    packages+=("$package")
-  done < $FLATPAK_DIR
+  if (( ${#packages[@]} == 0 )); then
+    log WARN "No Flatpak packages to install."
+    return 0
+  fi
 
   log INFO "Installing flatpak packages..."
   flatpak install -y flathub "${packages[@]}"
 }
 
 install_appimages () {
+  local packages=()
+  local installer
+
+  read_packages "$APPIMAGES_DIR" packages
+
+  if (( ${#packages[@]} == 0 )); then
+    log WARN "No AppImages to install."
+    return 0
+  fi
+
   log INFO "Installing AM-INSTALLER..."
 
   wget -O AM-INSTALLER \
@@ -69,13 +98,6 @@ install_appimages () {
   chmod +x AM-INSTALLER
   ./AM-INSTALLER -i am
   rm ./AM-INSTALLER
-
-  local packages=()
-
-  while read -r package; do
-    [[ -z "$package" || "$package" =~ ^# ]] && continue
-    packages+=("$package")
-  done < $APPIMAGES_DIR
 
   log INFO "Installing AppImages..."
   am -i --user "${packages[@]}"
