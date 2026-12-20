@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -eou pipefail
 
-sudo -v
-
 source ./scripts/log.sh
 
 OPTIONS=(
@@ -15,6 +13,7 @@ OPTIONS=(
 echo "Welcome to Fedora Minimal installer!"
 
 install_DNF_packages () {
+  sudo -v
   local packages=(git stow neovim fastfetch kitty)
 
   log INFO "Updating DNF packages..."
@@ -25,6 +24,7 @@ install_DNF_packages () {
 }
 
 install_hyprland () {
+  sudo -v
   log INFO "Enabling lionheartp/Hyprland..."
   sudo dnf copr enable lionheartp/Hyprland
 
@@ -77,7 +77,6 @@ copy_dotfiles () {
 }
 
 full_install () {
-  log INFO "Running full instalation..."
   install_DNF_packages
   copy_dotfiles
 }
