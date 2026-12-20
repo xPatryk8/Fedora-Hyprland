@@ -26,7 +26,7 @@ read_packages () {
   local file="$1"
   local -n result="$2"
 
-  if [[ -f "$file" ]]; then
+  if [[ ! -f "$file" ]]; then
     log ERROR "Package list not found: $file"
     return 1
   fi
