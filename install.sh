@@ -182,6 +182,13 @@ copy_dotfiles () {
 }
 
 full_install () {
+  local answer
+  read -r -p "Start full installation? " answer
+  if [[ ! "$answer" =~ ^[Yy]$ ]]; then
+    log INFO "Installation canceled."
+    return 0
+  fi
+
   install_DNF_packages
   install_hyprland
   install_flatpak_packages
