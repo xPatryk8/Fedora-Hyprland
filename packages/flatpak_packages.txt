@@ -3,5 +3,4 @@ app.zen_browser.zen
 
 com.bitwarden.desktop
 info.portfolio_performance.PortfolioPerformance
-it.mijorus.gearlever
 com.discordapp.Discord
