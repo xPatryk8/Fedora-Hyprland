@@ -47,7 +47,67 @@ OPTIONS=(
   "Copy dotfiles:copy_dotfiles"
 )
 
-echo "Welcome to Fedora Minimal installer!"
+show_menu() {
+  local choice selected action
+
+  while true; do
+    clear
+    tput civis
+
+    echo
+    echo " ===================================================="
+    echo
+    echo "       Fedora + Hyprland Minimal Setup"
+    echo
+    echo " ===================================================="
+
+    for i in "${!OPTIONS[@]}"; do
+      printf "  [%d] %s\n" \
+        "$((i + 1))" \
+        "${OPTIONS[$i]%%:*}"
+    done
+
+    echo "  [0] Exit"
+    echo " ===================================================="
+    echo
+
+    tput cnorm
+    read -rp "  Option: " choice
+
+    if [[ "$choice" == "0" ]]; then
+      clear
+      log INFO "Exiting installer..."
+      break
+    fi
+
+    if [[ ! "$choice" =~ ^[0-9]+$ ]] ||
+       (( choice < 1 || choice > ${#OPTIONS[@]} )); then
+      log WARNING "Invalid option!"
+      sleep 1
+      continue
+    fi
+
+    selected="${OPTIONS[$((choice - 1))]}"
+    action="${selected#*:}"
+
+    clear
+    log INFO "Running ${selected%%:*}..."
+    echo
+
+    if "$action"; then
+      log INFO "Operation completed."
+    else
+      log ERROR "Operation failed!"
+    fi
+
+    echo
+    read -rp "Press Enter to return to menu..."
+  done
+
+  tput cnorm
+}
+
+show_menu
 
 install_hyprland () {
   sudo -v
@@ -73,22 +133,3 @@ full_install () {
   copy_dotfiles
 }
 
-for i in "${!OPTIONS[@]}"; do
-    echo "[$((i+1))] ${OPTIONS[$i]%%:*}"
-done
-
-read -rp "Option: " choice
-
-if [[ "$choice" =~ ^[0-9]+$ ]] && 
-   (( choice >= 1 && choice <= ${#OPTIONS[@]} )); then
-
-    selected="${OPTIONS[$((choice-1))]}"
-    action="${selected#*:}"
-
-    log INFO "Running ${selected%%:*}..."
-    "$action"
-
-else
-    log ERROR "Invalid option!"
-    exit 1
-fi
