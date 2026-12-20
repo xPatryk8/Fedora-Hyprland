@@ -48,6 +48,32 @@ OPTIONS=(
   "Copy dotfiles:copy_dotfiles"
 )
 
+install_hyprland () {
+  sudo -v
+  log INFO "Enabling lionheartp/Hyprland..."
+  sudo dnf copr enable -y lionheartp/Hyprland
+
+  log INFO "Installing Hyprland"
+  sudo dnf install -y Hyprland
+}
+
+full_install () {
+  local answer
+  read -r -p "Start full installation? " answer
+  if [[ ! "$answer" =~ ^[Yy]$ ]]; then
+    log INFO "Installation canceled."
+    return 0
+  fi
+
+  install_DNF_packages
+  install_fonts
+  install_hyprland
+  install_flatpak_packages
+  install_appimages
+  copy_dotfiles
+}
+
+
 show_menu() {
   local choice selected action
 
@@ -109,29 +135,4 @@ show_menu() {
 }
 
 show_menu
-
-install_hyprland () {
-  sudo -v
-  log INFO "Enabling lionheartp/Hyprland..."
-  sudo dnf copr enable -y lionheartp/Hyprland
-
-  log INFO "Installing Hyprland"
-  sudo dnf install -y Hyprland
-}
-
-full_install () {
-  local answer
-  read -r -p "Start full installation? " answer
-  if [[ ! "$answer" =~ ^[Yy]$ ]]; then
-    log INFO "Installation canceled."
-    return 0
-  fi
-
-  install_DNF_packages
-  install_fonts
-  install_hyprland
-  install_flatpak_packages
-  install_appimages
-  copy_dotfiles
-}
 
