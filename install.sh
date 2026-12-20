@@ -8,6 +8,7 @@ OPTIONS=(
   "Install only Hyprland:install_hyprland"
   "Install only DNF packages:install_DNF_packages"
   "Install only Flatpak packages:install_flatpak_packages"
+  "Install only AppImages:install_appimages"
   "Copy dotfiles:copy_dotfiles"
 )
 
@@ -49,6 +50,27 @@ install_flatpak_packages () {
 
   log INFO "Installing flatpak packages..."
   flatpak install -y flathub "${packages[@]}"
+}
+
+install_appimages () {
+  log INFO "Installing AM-INSTALLER..."
+
+  wget -O AM-INSTALLER \
+  https://raw.githubusercontent.com/ivan-hc/AM/main/AM-INSTALLER
+
+  chmod +x AM-INSTALLER
+  ./AM-INSTALLER -i am
+  rm ./AM-INSTALLER
+
+  local packages=()
+
+  while read -r package; do
+    [[ -z "$package" || "$package" =~ ^# ]] && continue
+    packages+=("$package")
+  done < appimages.txt
+
+  log INFO "Installing AppImages..."
+  am -i --user "${packages[@]}"
 }
 
 copy_dotfiles () {
@@ -98,6 +120,7 @@ copy_dotfiles () {
 full_install () {
   install_DNF_packages
   install_flatpak_packages
+  install_appimages
   copy_dotfiles
 }
 
