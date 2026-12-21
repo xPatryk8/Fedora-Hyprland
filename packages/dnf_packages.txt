@@ -28,6 +28,8 @@ flatpak
 # Gaming
 steam
 
+hyprland-guiutils
+
 # TODO: Maybe parse it so user can put own packages.
 # Packages installed from RPMs:
   # Youtube Music Desktop
