@@ -36,13 +36,15 @@ copy_dotfiles () {
   git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
 
   log INFO "Previewing Stow changes..."
-  stow --dir="$DOTFILES_DIR" --target="$HOME" --simulate --verbose .config
+  stow --dir="$(dirname "$DOTFILES_DIR")" --target="$HOME" \
+       --simulate --verbose "$(basename "$DOTFILES_DIR")"
 
   read -r -p "Apply changes? [y/n]: " answer
 
   if [[ "$answer" =~ ^[Yy]$ ]]; then
-      stow --dir="$DOTFILES_DIR" --target="$HOME" .config
+    stow --dir="$(dirname "$DOTFILES_DIR")" --target="$HOME" \
+         --verbose "$(basename "$DOTFILES_DIR")"
   else
-      log INFO "Stow changes not applied."
+    log INFO "Stow changes not applied."
   fi
 }
