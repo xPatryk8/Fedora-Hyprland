@@ -2,19 +2,18 @@
 set -eou pipefail
 
 install_Iosevka () {
-  local link="https://github.com/be5invis/Iosevka/releases/latest/download/PkgTTC-SGr-IosevkaTerm-34.9.2.zip "
+  local link="https://github.com/be5invis/Iosevka/releases/latest/download/PkgTTC-SGr-IosevkaTerm-34.9.2.zip"
   local font_dir="$HOME/.local/share/fonts/Iosevka"
-  local tmp_dir="$(mktemp)"
+  local tmp_dir="$(mktemp -d)"
 
   log INFO "Dowloading Iosevka font..."
-  if ! wget -qO "$tmp_dir" "$link"; then
+  if ! wget -qO "$tmp_dir/iosevka.zip" "$link"; then
     rm -f "$tmp_dir"
     log ERROR "Failed to download Iosevka font."
     return 1
   fi
 
-   log INFO "Extracting Iosevka..."
-
+  log INFO "Extracting Iosevka..."
   if ! unzip -q "$tmp_dir/iosevka.zip" -d "$tmp_dir/fonts"; then
     rm -rf "$tmp_dir"
     log ERROR "Failed to extract Iosevka font."
@@ -25,7 +24,7 @@ install_Iosevka () {
 
   mkdir -p "$font_dir"
 
-  if ! find "$tmp_dir/fonts" -type f -iname "*.ttf" \
+  if ! find "$tmp_dir/fonts" -type f -iname "*.ttc" \
       -exec cp -f {} "$font_dir/" \; ; then
     rm -rf "$tmp_dir"
     log ERROR "Failed to install Iosevka font."
