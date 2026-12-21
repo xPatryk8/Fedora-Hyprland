@@ -14,6 +14,7 @@ cd Fedora-Hyprland
 2. Edit the package lists in packages/ to choose which applications you want to install.
 3. Run the installer:
 ```bash
+chmod +x ./install.sh
 ./install.sh
 ```
 
