@@ -24,7 +24,6 @@ chmod +x ./install.sh
 - Internet connection
 - wget
 - flatpak
-- stow
 
 
 ## Features

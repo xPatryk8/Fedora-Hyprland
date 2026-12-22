@@ -11,15 +11,12 @@ FLATPAK_DIR="./packages/flatpak_packages.txt"
 APPIMAGES_DIR="./packages/appimages.txt"
 
 DOTFILES_REPO="https://github.com/xPatryk8/dotfiles"
-DOTFILES_DIR="$HOME/.dotfiles"
-BACKUP_DIR="${DOTFILES_DIR}_backup"
 
 check_dependencies() {
   local dependencies=(
     git
     wget
     flatpak
-    stow
     dnf
   )
 

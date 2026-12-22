@@ -5,7 +5,6 @@ git
 lazygit
 neovim
 kitty
-stow
 fzf
 ripgrep
 
@@ -29,6 +28,7 @@ flatpak
 steam
 
 hyprland-guiutils
+chezmoi
 
 # TODO: Maybe parse it so user can put own packages.
 # Packages installed from RPMs:
