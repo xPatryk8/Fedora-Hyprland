@@ -29,6 +29,4 @@ chmod +x ./install.sh
 ## Features
 - Hyprland setup
 - Package installation via DNF, Flatpak and AppImages
-- Personal dotfiles for the programs I use
-
-The installer creates its own .dotfiles directory for configuration files.
+- Personal [dotfiles](https://github.com/xPatryk8/dotfiles) for the programs I use
