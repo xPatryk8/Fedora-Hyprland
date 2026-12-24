@@ -44,7 +44,6 @@ install_DNF_packages () {
   sudo -v
 
   declare -A RPMs=(
-      [YTM_Desktop]="https://github.com/ytmdesktop/ytmdesktop/releases/latest/download/youtube-music-desktop-app-2.1.0-1.x86_64.rpm"
       [OpenTabletDriver]="https://github.com/OpenTabletDriver/OpenTabletDriver/releases/latest/download/opentabletdriver-0.6.8.1-1.x86_64.rpm"
   )
 
@@ -73,6 +72,8 @@ install_DNF_packages () {
   for key in "${!RPMs[@]}"; do
     install_RPM "${RPMs[$key]}" "$key"
   done
+
+  install_other
 }
 
 install_flatpak_packages () {
@@ -125,5 +126,9 @@ install_appimages () {
 
   log INFO "Installing AppImages..."
   am -i --user "${packages[@]}"
+}
+
+install_other () {
+  curl -fsSL https://raw.githubusercontent.com/grapedjuice/ytm-rs/main/linux/install.sh | sh
 }
 

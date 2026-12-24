@@ -32,8 +32,10 @@ chezmoi
 
 # TODO: Maybe parse it so user can put own packages.
 # Packages installed from RPMs:
-  # Youtube Music Desktop
   # opentabletdriver
 
 # Packages that needs to install RPMs:
   #yazi
+
+# Packages installed from it's ownn installer
+# Aeri
